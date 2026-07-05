@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claims Automation Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">IR</div>
+          <div>
+            <strong>Insurance Risk</strong>
+            <span>Claims command</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard sections">
+          <button class="active">Overview</button>
+          <button>Settlements</button>
+          <button>Automation</button>
+          <button>Risk queue</button>
+          <button>Reports</button>
+        </nav>
+
+        <div class="side-panel">
+          <span class="eyebrow">Automation story</span>
+          <strong>4,286+ claims settled</strong>
+          <p>Complex claim reports were cleaned, validated, scored, and routed automatically so the team could focus only on true exceptions.</p>
+        </div>
+      </aside>
+
+      <main class="dashboard">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Complex data automation dashboard</span>
+            <h1>From messy claims data to automated settlements</h1>
+            <p>Show how thousands of claim reports moved from manual spreadsheet effort into automated validation, risk scoring, settlement recommendations, and exception handling.</p>
+          </div>
+          <div class="actions">
+            <button class="icon-btn" title="Refresh dashboard" aria-label="Refresh dashboard">R</button>
+            <button class="primary-btn">Export report</button>
+          </div>
+        </header>
+
+        <section class="filter-row" aria-label="Dashboard filters">
+          <label>
+            Region
+            <select id="regionFilter">
+              <option value="all">All regions</option>
+              <option value="north">North</option>
+              <option value="south">South</option>
+              <option value="west">West</option>
+              <option value="east">East</option>
+            </select>
+          </label>
+          <label>
+            Product
+            <select id="productFilter">
+              <option value="all">All products</option>
+              <option value="motor">Motor</option>
+              <option value="health">Health</option>
+              <option value="property">Property</option>
+              <option value="travel">Travel</option>
+            </select>
+          </label>
+          <label>
+            Risk band
+            <select id="riskFilter">
+              <option value="all">All risk bands</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="transformation-strip" aria-label="Automation data journey">
+          <article>
+            <span>01</span>
+            <strong>Raw claim files</strong>
+            <p>Bulk reports, policy data, invoices, medical bills, survey notes, and settlement remarks.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <strong>Data standardization</strong>
+            <p>Duplicates removed, formats normalized, missing fields flagged, and claim IDs reconciled.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <strong>Rules + risk scoring</strong>
+            <p>Coverage, fraud signals, limits, SLA aging, and value bands converted into decisions.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <strong>Automated closure</strong>
+            <p>Low-risk claims routed to settlement while exceptions move to the human review queue.</p>
+          </article>
+        </section>
+
+        <section class="kpi-grid" aria-label="Claims KPIs">
+          <article class="metric-card">
+            <span>Claims settled from reports</span>
+            <strong id="claimsSettled">4,286</strong>
+            <small class="positive">+31% vs manual baseline</small>
+          </article>
+          <article class="metric-card">
+            <span>Automated decisions</span>
+            <strong id="automationRate">74.8%</strong>
+            <small class="positive">2,940 hours returned</small>
+          </article>
+          <article class="metric-card">
+            <span>Manual handling reduced</span>
+            <strong id="manualReduction">63%</strong>
+            <small class="positive">6.4 days faster</small>
+          </article>
+          <article class="metric-card">
+            <span>Exception leakage</span>
+            <strong id="leakageRate">1.9%</strong>
+            <small class="warning">Watch high-value claims</small>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <article class="panel span-2">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Before vs after</span>
+                <h2>Claims closed after automation rollout</h2>
+              </div>
+              <span class="status-pill">Live model</span>
+            </div>
+            <div class="chart-area">
+              <canvas id="settlementChart" width="860" height="280" aria-label="Claims closed by week"></canvas>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Automated routing</span>
+                <h2>Decision split</h2>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="riskChart" width="260" height="260" aria-label="Risk split chart"></canvas>
+              <div class="donut-center">
+                <strong id="riskScore">82</strong>
+                <span>control score</span>
+              </div>
+            </div>
+            <div class="legend">
+              <span><i class="low"></i>Low</span>
+              <span><i class="med"></i>Medium</span>
+              <span><i class="high"></i>High</span>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Automation engine</span>
+                <h2>Complex data converted into actions</h2>
+              </div>
+            </div>
+            <div class="automation-stack">
+              <div>
+                <span>Document and invoice validation</span>
+                <div class="bar"><i style="width: 88%"></i></div>
+              </div>
+              <div>
+                <span>Policy and coverage matching</span>
+                <div class="bar"><i style="width: 81%"></i></div>
+              </div>
+              <div>
+                <span>Duplicate and anomaly detection</span>
+                <div class="bar"><i style="width: 69%"></i></div>
+              </div>
+              <div>
+                <span>Settlement recommendation rules</span>
+                <div class="bar"><i style="width: 76%"></i></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel span-2">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Operational queue</span>
+                <h2>Claims needing human attention</h2>
+              </div>
+              <button class="ghost-btn">Prioritize</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Claim ID</th>
+                    <th>Product</th>
+                    <th>Reason</th>
+                    <th>Value</th>
+                    <th>Risk</th>
+                    <th>SLA</th>
+                  </tr>
+                </thead>
+                <tbody id="queueRows"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Impact summary</span>
+                <h2>Human effort replaced</h2>
+              </div>
+            </div>
+            <div class="impact-list">
+              <div>
+                <strong>18,700+</strong>
+                <span>data fields checked automatically</span>
+              </div>
+              <div>
+                <strong>91%</strong>
+                <span>duplicate claims caught before review</span>
+              </div>
+              <div>
+                <strong>63%</strong>
+                <span>reduction in spreadsheet handling</span>
+              </div>
+              <div>
+                <strong>4.2x</strong>
+                <span>faster claim report turnaround</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">Rule engine</span>
+                <h2>Automation controls</h2>
+              </div>
+            </div>
+            <div class="rule-list">
+              <div><span>Coverage mismatch</span><strong>312 caught</strong></div>
+              <div><span>Missing documents</span><strong>486 flagged</strong></div>
+              <div><span>High value approval</span><strong>128 routed</strong></div>
+              <div><span>SLA breach risk</span><strong>74 escalated</strong></div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
